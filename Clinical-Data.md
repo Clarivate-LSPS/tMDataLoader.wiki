@@ -16,9 +16,10 @@ To load Clinical Data you should have following files in your study directory:
 
 ## Mapping file ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader/blob/master/fixtures/Test%20Studies/Test%20Study_GSE0/ClinicalDataToUpload/Test%20Study_GSE0_Mapping_File.txt))
 
+### Columns
+
 The mapping file should contain 5 required columns (filename, category_cd, col_nbr, data_label, data_label_source) and may contain two optional columns for data validation purposes (variable_type and validation_rules).
 
-### Columns
 * filename - references to data file
 * category_cd - multi-level variable category, separated by '+' symbol
 * col_nbr - number of column from data file to obtain variable value
@@ -53,6 +54,12 @@ If you want to use `+` in your category_cd, then read '`+` special handling' sec
 
 For advanced path building using multiple variables read 'Using tags' section.
 
+To prevent auto-expanding `category_cd` with `DATALABEL`, `DATAVALUE` and `VISITNAME` read 'Using terminator symbol' section.
+
+### Single visit handling
+
+By default, if subject has only one visit, then it will be removed from variable paths to avoid unnecessary nesting, but in some cases it is an undesirable behavior. In this case you can use either `always-set-visit-name` command line switcher or `alwaysSetVisitName` config option. It will prevent visit name removing even if it is just one.
+
 ### Special symbols handling (`+`, `_`, `)`, `(`, `|`)
 
 Some of symbols will be pre-processed while loading:
@@ -71,6 +78,14 @@ I.e. for category_cd=`Clinical Data+A(plus)B`, data_label=`D+E(plus)F`, data_val
 
 ### Using tags
 
-In some cases may be useful to use other variables for variable path. A typical sample of such usage is the `visit name` variable. It comes from other column, but participate in variable path. This behavior may be extended to as much variables as needed using tags.
+In some cases may be useful to use other variables for variable path. A typical sample of such usage is the `visit name` variable. It comes from other column, but participate in variable path. This behavior may be extended to as much variables as needed using tags. Tag is a reference to other variable with a syntax `$$other_variable_data_label`.  
 
-### Single visits handling
+For example, if you want to group `Sex` variable by `Race`, then you can use following `category_cd` for `Sex` variable:
+`Clinical Data+$$Race`.  
+For Male Asian subject we will get the following variable path: `/Clinical Data/Asian/Sex/Male/`.
+
+### Using terminator symbol
+
+If you want to fix category_cd and disable auto-appending DATALABEL, DATAVALUE and VISITNAME to end of the variable path you have option to use terminator symbol. It looks like `+$` at the end of `category_cd`.  
+
+For example, to prevent adding `VISITNAME` you can write `concept_cd` as `Clinical Data+DATALABEL+DATAVALUE+$` and it will produce variable path with just DATALABEL and DATAVALUE. `+$` will be removed from the variable path.
