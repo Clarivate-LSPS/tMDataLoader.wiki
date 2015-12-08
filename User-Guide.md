@@ -1,6 +1,6 @@
 ## Data types:
 
-* Clinical Data
+* [[Clinical Data|User Guide/Clinical Data]]
 * Gene expression data
 * Small genomic variants (VCF)
 * SNP
