@@ -29,7 +29,7 @@ The mapping file should contain 5 required columns (filename, category_cd, col_n
 
 ### category_cd loading
 
-Category_cd contains path to variable separated by `+`. Target variable path will be combined from the study path, category_cd, data_label, data_value (for non-numeric variables) and visit_name. Empty values will be omitted from path. Effectively result path is concatenation of followings: STUDY_PATH+CATEGORY_CD+DATALABEL+DATAVALUE+VISITNAME.
+Category_cd contains path to variable separated by `+`. Target variable path will be combined from the study path, category_cd, data_label, data_value (for non-numeric variables) and visit_name. Empty values will be omitted from path.  Effectively result path is concatenation of followings: STUDY_PATH+CATEGORY_CD+DATALABEL+DATAVALUE+VISITNAME. 
 I.e., if study loaded to /Test Studies/Test Study_GSE0/, data_label = 'Sex', data_value = 'Female', visit_name = 'v1', category_cd = 'Clinical Data+Demographics', then result path will be '/Test Studies/Test Study_GSE0/Sex/Female/v1/'.
 
 You can change rules for category_cd building. 
