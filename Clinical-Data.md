@@ -27,7 +27,15 @@ The mapping file should contain 5 required columns (filename, category_cd, col_n
 * variable_type - type of variable (Numerical, Text, Date, Categorical)
 * validation_rules - list of variable specifications separated by `;` (see bellow)
 
-### `category_cd` loading
+### `data_label` in details
+
+Usually it contains just a name of variable, but it also can hold some special values:
+* STUDY_ID - the marker for column with study identifier, you should use same study for all clinical data files
+* SUBJ_ID - the marker for column with subject identifier
+* VISIT_NAME - the marker for column with visit name. Optional. If not specified, then visit name is ignored
+* OMIT - may occurs multiple times, used to mark a column as omitted
+
+### `category_cd` in details
 
 `Category_cd` contains path to variable separated by `+`. Target variable path will be combined from the study path, `category_cd`, `data_label`, `data_value` (for non-numeric variables) and visit_name. Empty values will be omitted from path.  
 
@@ -38,12 +46,31 @@ You can change rules for `category_cd` building.
 
 If you enable `visitNameFirst` option either in config or with `--visit-name-first` command line switcher, then `VISITNAME` and `DATAVALUE` will be reordered: `STUDY_PATH+CATEGORY_CD+VISITNAME+DATALABEL+DATAVALUE`. For the sample above you will get `'/Test Studies/Test Study_GSE0/Sex/v1/Female/'`.
 
-If you specify VISITNAME, DATALABEL or DATAVALUE in category_cd, then they will not be added to the end of path. For example, it may be useful if you want to place `VISITNAME` before `DATALABEL`, then you can just use the following value for category_cd: `'Clinical Data+Demographics+VISITNAME+DATALABEL+DATAVALUE'` or just: `'Clinical Data+Demographics+VISITNAME'`.  
+If you specify `VISITNAME`, `DATALABEL` or `DATAVALUE` in category_cd, then they will not be added to the end of path. For example, it may be useful if you want to place `VISITNAME` before `DATALABEL`, then you can just use the following value for category_cd: `'Clinical Data+Demographics+VISITNAME+DATALABEL+DATAVALUE'` or just: `'Clinical Data+Demographics+VISITNAME'`.  
 Both variants will produce the same variable path: `'/Test Studies/Test Study_GSE0/v1/Sex/Female/'`.  
 
 If you want to use `+` in your category_cd, then read '`+` special handling' section.  
 
 For advanced path building using multiple variables read 'Using tags' section.
 
+### Special symbols handling (`+`, `_`, `)`, `(`, `|`)
+
+Some of symbols will be pre-processed while loading:
+* `|` in data value replaced with `-` if an occurrence in the middle, removed otherwise.
+* `|` in data label replaced with `,`
+* standalone `(`, `)` or empty '()' in data value removed
+* `%` in data label, data value and variable path (category_cd) replaced with Pct
+* `&`, `+` in both data label and data value replaced with `' and '`
+* `_` in variable path (category_cd) and data_label replaced with `' '`
+* `(plus)` in data label, data value and variable path replaced with `+`
+
 ### `+` special handling
 
+Because `+` in category_cd used as separator for categories and pre-processed by default in data values and data labels it has special placeholder `(plus)` to keep it as plus sign.  
+I.e. for category_cd=`Clinical Data+A(plus)B`, data_label=`D+E(plus)F`, data_value=`A+B(plus)C` following variable path will be produced: `/Clinical Data/A+B/D and E+F/A and B+C/`
+
+### Using tags
+
+In some cases may be useful to use other variables for variable path. A typical sample of such usage is the `visit name` variable. It comes from other column, but participate in variable path. This behavior may be extended to as much variables as needed using tags.
+
+### Single visits handling
