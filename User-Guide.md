@@ -1,13 +1,13 @@
 ## Data types:
 
-* [[Clinical Data|User Guide/Clinical Data]]
-* Gene expression data
-* Small genomic variants (VCF)
-* SNP
-* RNAseq read count
-* aCGH
-* Proteomics
-* RBM
-* Metabolomics
-* miRNA (qPCR and Sequence based)
-* microRNA
+* [[Clinical Data]]
+* [[Gene expression data]]
+* [[Small genomic variants (VCF)|VCF]]
+* [[SNP]]
+* [[RNAseq read count|RNASeq]]
+* [[aCGH]]
+* [[Proteomics]]
+* [[RBM]]
+* [[Metabolomics]]
+* [[miRNA (qPCR and Sequence based)|miRNA]]
+* [[microRNA]]
