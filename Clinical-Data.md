@@ -56,6 +56,8 @@ For advanced path building using multiple variables read 'Using tags' section.
 
 To prevent auto-expanding `category_cd` with `DATALABEL`, `DATAVALUE` and `VISITNAME` read 'Using terminator symbol' section.
 
+NOTE: category_cd only affects the variable's path, not the variable's value. If you change DATAVALUE location in path it will be still associated with the the same variable value.
+
 ### Single visit handling
 
 By default, if subject has only one visit, then it will be removed from variable paths to avoid unnecessary nesting, but in some cases it is an undesirable behavior. In this case you can use either `always-set-visit-name` command line switcher or `alwaysSetVisitName` config option. It will prevent visit name removing even if it is just one.
