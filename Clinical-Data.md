@@ -90,4 +90,7 @@ For Male Asian subject we will get the following variable path: `/Clinical Data/
 
 If you want to fix category_cd and disable auto-appending DATALABEL, DATAVALUE and VISITNAME to end of the variable path you have option to use terminator symbol. It looks like `+$` at the end of `category_cd`.  
 
-For example, to prevent adding `VISITNAME` you can write `concept_cd` as `Clinical Data+DATALABEL+DATAVALUE+$` and it will produce variable path with just DATALABEL and DATAVALUE. `+$` will be removed from the variable path.
+For example, to prevent adding `VISITNAME` you can write `concept_cd` as `Clinical Data+DATALABEL+DATAVALUE+$` and it will produce variable path with just DATALABEL and DATAVALUE. `+$` will be removed from the variable path.  
+If we have `visitname`=v1, `data_label`=Sex, 'data_value'=Female, then you will get: `Clinical Data+Sex+Female`.
+
+Another example, if we want only keep DATAVALUE in path, then for `concept_cd`=`Clinical Data+DATAVALUE+$` and the same data as in previous sample you will get: `Clinical Data+Female`.
