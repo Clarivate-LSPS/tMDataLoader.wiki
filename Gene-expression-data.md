@@ -8,7 +8,7 @@ To load Expression Data you should have following files in your study directory:
 ...
 \-ExpressionData
   \-<STUDY_NAME>_<STUDY_ID>_Subject_Sample_Mapping_File.txt
-  \-<STUDY_NAME>_<STUDY_ID>_Gene_Expression_Data_<R|L|T|Z>.txt
+  \-<STUDY_NAME>_<STUDY_ID>_Gene_Expression_Data_<DATA_TYPE>.txt
   \-<GENE_PLATFORM_NAME>.txt
 ...
 ```
@@ -41,4 +41,17 @@ Usually category_cd converts to path as is. So, if you have `category_cd`=Expres
 * ATTR2 - value from `attr2` column
 
 ## Data file ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader/blob/master/fixtures/Test%20Studies/Test%20Study_GSE0/ExpressionDataToUpload/Test%20Study_GSE0_Gene_Expression_Data_R.txt))
+
+The file contains gene expression data. Values meaning defined by last letter in data file name.
+
+### Columns
+
+The first column contains the platform identifier. All other columns contains values for corresponding samples (defined in header).
+
+### Data Types
+
+The last symbol in data file name (before extension) is one of following letters: 
+`R` - raw data. Values is a raw data, which should be transformed to calculate log2 value and z-score.
+`L` - log2 data. Values is a log2 data, raw values can be restored and z-score calculated.
+`T` and `Z` - z-score data. Has same meaning, value will be written to z-score without modifications if it in range of (-2.5; 2.5). It will be truncated to this range otherwise.
 
