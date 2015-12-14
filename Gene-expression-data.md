@@ -22,11 +22,23 @@ The file contains mapping between samples and corresponding subjects. It also co
 The mapping file should contain 9 columns (study_id, site_id, subject_id, sample_cd, platform, tissuetype, attr1, attr2, category_cd).
 
 * study_id - study identifier (should be same for all samples)
-* site_id - samples's site. Optional.
+* site_id - samples's site. Optional
 * subject_id - subject identifier
 * sample_cd - sample code, should match record from data file
 * platform - gene platform name
 * tissuetype - tissue type (i.e. Blood)
-* attr1 - custom attribute 1. Optional.
-* attr2 - custom attribute 2. Optional.
+* attr1 - custom attribute 1. Optional
+* attr2 - custom attribute 2. Optional
 * category_cd - multi-level category, separated by '+' symbol, used to build path in tree
+
+### `category_cd` placeholders
+
+Usually category_cd converts to path as is. So, if you have `category_cd`=Expression Data+GPL100+Blood you should expect following path in tree under study root: /<Study Path>/Expression Data/GPL100/Blood/. But you can use special keywords as tokens which will be automatically replaced with corresponding values.
+
+* PLATFORM - value from `platform` column
+* TISSUETYPE - value from `tissuetype` column
+* ATTR1 - value from `attr1` column
+* ATTR2 - value from `attr2` column
+
+## Data file ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader/blob/master/fixtures/Test%20Studies/Test%20Study_GSE0/ExpressionDataToUpload/Test%20Study_GSE0_Gene_Expression_Data_R.txt))
+
