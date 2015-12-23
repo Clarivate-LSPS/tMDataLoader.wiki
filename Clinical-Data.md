@@ -138,3 +138,17 @@ List of validation rules should contains in validation_rules column in the mappi
 * <`X`, Lesser than `X` - variable's value should be lesser than `X`
 * <=`X`, Lesser than or equal to `X` - variable's value should be lesser than or equal to `X`
 * `X`-`Y`, Between `X` to `Y` - variable's value should be between `X` and `Y` (inclusive)
+
+Example: >10; <=60; Between 50 to 100
+
+Any rule can be specialized by additional condition on related variable using `when .. is` keyword. Validation rule should be followed by ', when "`related_variable`" is `condition_on_related_variable`'. The rule should be applied only to variable's values when condition on related variable for same subject satisfied.
+
+`condition_on_related_variable` should be from following list (`S` should be substituted with a string):
+
+* blank - related variable value should be blank
+* present - related variable value should present
+* equal to "`S`" - related variable value should be equal to `S`
+* not equal to "`S`" - related variable value should not be equal to `S`
+* any range condition from previous list
+
+Example: >10, when "Age">=90; <=50, when "Sex" is equal to "Female"; 10-20, when "Sex" is present; 20-30, when "Sex" is blank
