@@ -25,8 +25,8 @@ The mapping file should contain 5 required columns (filename, category_cd, col_n
 * col_nbr - number of column from data file to obtain variable value
 * data_label - name of variable
 * data_label_source - in conjunction with special value (`\`) in data_label may be used to form dynamic variable name
-* variable_type - type of variable (Numerical, Text, Date, Categorical)
-* validation_rules - list of variable specifications separated by `;` (see bellow)
+* variable_type - type of variable (Numerical, Text, Date, Categorical) (see "Summary Statistic" bellow)
+* validation_rules - list of variable specifications separated by `;` (see "Summary Statistic" bellow)
 
 ### `data_label` in details
 
