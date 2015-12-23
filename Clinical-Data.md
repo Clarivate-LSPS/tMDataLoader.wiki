@@ -94,3 +94,36 @@ For example, to prevent adding `VISITNAME` you can write `concept_cd` as `Clinic
 If we have `visitname`=v1, `data_label`=Sex, 'data_value'=Female, then you will get: `/Clinical Data/Sex/Female/`.
 
 Another example, if we want only keep DATAVALUE in path, then for `concept_cd`=`Clinical Data+DATAVALUE+$` and the same data as in previous sample you will get: `/Clinical Data/Female/`.
+
+## Summary Statistic
+
+For each clinical data upload the ETL generates SummaryStatistic.txt report in ClinicalData directory. It contains variable metrics and requested validations results. Output depends on `variable_type` and `validation_rules` specified in mapping file. By default all variables has `'Text'` type and SUBJ_ID has an special variable type: `'ID'`. 
+
+### Columns
+
+The SummaryStatistic.txt has following columns:
+
+* File - clinical data file
+* Variable - name of a variable
+* Variable Type - a variable type (as defined in the mapping file)
+* N - non empty values count
+* null - empty values count
+* Mean - mean value. Only for `Numerical` variables
+* Median - median value. Only for `Numerical` variables
+* IQR - inter quartile range. Only for `Numerical` variables
+* Min - minimal value. Only for `Numerical` variables
+* Max - maximal value. Only for `Numerical` variables
+* SD - standard deviation. Only for `Numerical` variables
+* Count - different values counts (i.e. Male: 20, Female: 100). Only for `Categorical` variables
+* Required - flags if the variable marked as required
+* Validation rule - list of range constraints on variable. Only for `Numerical` variables
+* QC missing data - lists subject ids (`ID` variable's values) where value is missing for required variables
+* QC data range - lists subject ids grouped by violated constraints (if any specified in Validation Rule)
+
+### Variable Types
+
+* ID - special variable type for SUBJ_ID. Used to identify records with validation errors
+* Text - default variable type. No special behavior defined
+* Date - semantic variable type. No special behavior defined. In future may be used in validation rules
+* Numerical - variable type for numeric variables. Different metrics (like Mean, SD, IQR) calculated for these variables. Range validation rules may be applied.
+* Categorical - variable type for categorical variables. `Count` column contains information about values distribution.
