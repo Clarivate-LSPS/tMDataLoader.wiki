@@ -126,4 +126,15 @@ The SummaryStatistic.txt has following columns:
 * Text - default variable type. No special behavior defined
 * Date - semantic variable type. No special behavior defined. In future may be used in validation rules
 * Numerical - variable type for numeric variables. Different metrics (like Mean, SD, IQR) calculated for these variables. Range validation rules may be applied.
-* Categorical - variable type for categorical variables. `Count` column contains information about values distribution.
+* Categorical - variable type for categorical variables. `Count` column contains information about values distribution
+
+### Validation Rules
+
+List of validation rules should contains in validation_rules column in the mapping file separated by `;`. Validation rule should be from following list (`X`, `Y` should be substituted with numbers). All rules only applies to `Numerical` variables and rules violations reported in `QC data range` if no otherwise specified:
+
+* Required - may be applied to any type of variable. Validates if variable value present. Subjects with missing values for the variable will be reported in 'QC missing data' column in the SummaryStatistic.txt.
+* >`X`, Greater than `X` - variable's value should be greater than `X`
+* >=`X`, Greater than or equal to `X` - variable's value should be greater than or equal to `X`
+* <`X`, Lesser than `X` - variable's value should be lesser than `X`
+* <=`X`, Lesser than or equal to `X` - variable's value should be lesser than or equal to `X`
+* `X`-`Y`, Between `X` to `Y` - variable's value should be between `X` and `Y` (inclusive)
