@@ -95,6 +95,21 @@ If we have `visitname`=v1, `data_label`=Sex, 'data_value'=Female, then you will 
 
 Another example, if we want only keep DATAVALUE in path, then for `concept_cd`=`Clinical Data+DATAVALUE+$` and the same data as in previous sample you will get: `/Clinical Data/Female/`.
 
+### Merge modes
+
+If you upload Clinical Data for same study again, then, by default, old previously loaded variables will be removed and new variables will be loaded instead. But you can set merge mode in mapping file to change this behavior. 
+
+It can be done in head lines comments (see samples here: https://github.com/ThomsonReuters-LSPS/tMDataLoader/tree/master/fixtures/Test%20Studies%20For%20Merge):
+```
+#MERGE_MODE: <REPLACE|UPDATE|APPEND>
+```
+
+The following modes are available:
+
+* REPLACE - default behavior
+* UPDATE - only clinical data for patients in uploaded data set will be removed and new data for these patients will be loaded
+* APPEND - old categorical variables will not be affected, old numerical variables will be rewritten, new variables and new categorical values will be added
+
 ## Summary Statistic
 
 For each clinical data upload the ETL generates SummaryStatistic.txt report in ClinicalData directory. It contains variable metrics and requested validations results. Output depends on `variable_type` and `validation_rules` specified in mapping file. By default all variables has `'Text'` type and SUBJ_ID has an special variable type: `'ID'`. 
