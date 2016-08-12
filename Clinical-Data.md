@@ -107,7 +107,8 @@ It can be done in head lines comments (see samples here: https://github.com/Thom
 The following modes are available:
 
 * REPLACE - default behavior
-* UPDATE - only clinical data for patients in uploaded data set will be removed and new data for these patients will be loaded
+* UPDATE - clinical data (all data) for patients in uploaded data set will be removed and new data for these patients will be loaded. If a variable is not included in the "UPDATE", all values for this variable for patients in the "UPDATE" data set are removed.
+* UPDATE_VARIABLE - Old Values for variables for  patients in the "UPDATE_VARIABLE" data set are removed and replaced with the new one. Other variables for these patients are not affected.
 * APPEND - old categorical variables will not be affected, old numerical variables will be rewritten, new variables and new categorical values will be added
 
 ## Summary Statistic
