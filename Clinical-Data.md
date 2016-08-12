@@ -101,15 +101,15 @@ If you upload Clinical Data for same study again, then, by default, old previous
 
 It can be done in head lines comments (see samples here: https://github.com/ThomsonReuters-LSPS/tMDataLoader/tree/master/fixtures/Test%20Studies%20For%20Merge):
 ```
-#MERGE_MODE: <REPLACE|UPDATE|APPEND>
+#MERGE_MODE: <REPLACE|UPDATE|UPDATE_VARIABLE|APPEND>
 ```
 
 The following modes are available:
 
-* REPLACE - default behavior
-* UPDATE - clinical data (all data) for patients in uploaded data set will be removed and new data for these patients will be loaded. If a variable is not included in the "UPDATE", all values for this variable for patients in the "UPDATE" data set are removed.
-* UPDATE_VARIABLE - Old Values for variables for  patients in the "UPDATE_VARIABLE" data set are removed and replaced with the new one. Other variables for these patients are not affected.
-* APPEND - old categorical variables will not be affected, old numerical variables will be rewritten, new variables and new categorical values will be added
+* REPLACE - default behavior, no head line comment needed. If an existing study was not deleted first, it will be deleted by the ETL and replaced with the new copy of the same study being loaded (same study ID, name, path). An attempt to load a new copy of the study with the same ID into a different path will generate an error.
+* UPDATE - clinical data (all data) for patients in uploaded data set will be removed and new data for these patients will be loaded. If a variable is not included in the "UPDATE", all values for this variable for patients in the "UPDATE" data set will be removed.
+* UPDATE_VARIABLE - old values for variables for  patients in the "UPDATE_VARIABLE" data set are removed and replaced with the new ones. Other variables for these patients are not affected.
+* APPEND - New variables (not present in the existing study) will be appended to the tree according to the APPEND data set mapping file. Categorical values for variables in the APPEND data set that are already present in the existing study will not be affected (e.g Existing study Subject 1 - Sex - Female; APPEND Subject 1 - Sex - Male. Both, female and male will be associated with Subject 1). Old numerical values for existing variables that are included in the APPEND data set will be rewritten.
 
 ## Summary Statistic
 
