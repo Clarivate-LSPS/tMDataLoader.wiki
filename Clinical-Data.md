@@ -1,5 +1,5 @@
 # Clinical Data Loading Instructions
-
+Please note that tMDataLoader is Study ID case-insensitive. Study IDs ABCEFD, ABcDeFD, abcdefd, etc. are treated as the same Study ID.
 ## Clinical Data Layout ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader/tree/master/fixtures/Test%20Studies/Test%20Study_GSE0/ClinicalDataToUpload))
 
 To load Clinical Data you should have following files in your study directory:
