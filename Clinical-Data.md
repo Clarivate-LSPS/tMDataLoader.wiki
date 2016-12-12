@@ -25,21 +25,23 @@ To load Clinical Data you should have following folders and files in your study 
 
 The mapping file should contain 5 required columns (filename, category_cd, col_nbr, data_label, data_label_source) and may contain two optional columns for data validation purposes (variable_type and validation_rules).
 
-* filename - references to data file
-* category_cd - multi-level variable category, separated by '+' symbol
-* col_nbr - number of column from data file to obtain variable value
-* data_label - name of variable
-* data_label_source - in conjunction with special value (`\`) in data_label may be used to form dynamic variable name
-* variable_type - type of variable (Numerical, Text, Date, Categorical) (see "Summary Statistic" bellow)
-* validation_rules - list of variable specifications separated by `;` (see "Summary Statistic" bellow)
+* column 1: filename - references to data file
+* column 2: category_cd - multi-level variable category, separated by '+' symbol
+* column 3: col_nbr - column number in the data file that contains values for the variable being loaded
+* column 4: data_label - name of the variable
+* column 5: data_label_source - in conjunction with special value (`\`) in data_label may be used to form dynamic variable name
+* column 6: baseline (special column used for Timestamp data load)
+* column 7: variable_type - type of variable (Numerical, Text, Date, Categorical, Timepoint, Timestamp) (see "Summary Statistic" and Serial data loading section bellow)
+* column 8: validation_rules - list of variable specifications separated by `;` (see "Summary Statistic" bellow)
 
 ### `data_label` in details
 
 Usually it contains just a name of variable, but it also can hold some special values:
 * STUDY_ID - the marker for column with study identifier, you should use same study for all clinical data files
 * SUBJ_ID - the marker for column with subject identifier
-* VISIT_NAME - the marker for column with visit name. Optional. If not specified, then visit name is ignored
-* OMIT - may occurs multiple times, used to mark a column as omitted
+* VISIT_NAME - the marker for column with visit name. Optional. If not specified, then visit name is ignored. If VISIT_NAME is used, all SUBJ_ID must have a value in this column (e.g. Screening, Visit 1, Follow Up, etc.)
+* OMIT - may occurs multiple times, used to mark a column as omitted (data is not loaded from this column)
+NOTE: You can also omit columns from loading by not including them in the data file. tMDataLoader allows to skip columns, list in any order and load data from the same column multiple times using different category_cd. If data from the same data  column is loaded more then once, tMDataLoader will give a warning "... column X is already mapped...".
 
 ### `category_cd` in details
 
