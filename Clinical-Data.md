@@ -1,6 +1,6 @@
 # Clinical Data Loading Instructions
 Please note that tMDataLoader is Study ID case-insensitive. Study IDs ABCEFD, ABcDeFD, abcdefd, etc. are treated as the same Study ID.
-## Clinical Data Layout ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader/tree/master/fixtures/Test%20Studies/Test%20Study_GSE0/ClinicalDataToUpload))
+
 ## Preparing data for upload
 
 Before uploading, the studies need to be placed in the corresponding directory on the server, that you specified in the tMDataLoader configuration file. It should have the structure following the example below. Nested folders are supported.
@@ -18,7 +18,7 @@ To load Clinical Data you should have following folders and files in your study 
   \-<CLINICAL_DATA_FILEN>.txt
 ...
 ```
-
+## Clinical Data Layout ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader/tree/master/fixtures/Test%20Studies/Test%20Study_GSE0/ClinicalDataToUpload))
 ## Mapping file ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader/blob/master/fixtures/Test%20Studies/Test%20Study_GSE0/ClinicalDataToUpload/Test%20Study_GSE0_Mapping_File.txt))
 
 ### Columns
