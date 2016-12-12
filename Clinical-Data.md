@@ -29,6 +29,11 @@ The mapping file should contain 5 required columns (filename, category_cd, col_n
 * column 2: category_cd - multi-level variable category, separated by '+' symbol
 * column 3: col_nbr - column number in the data file that contains values for the variable being loaded
 * column 4: data_label - name of the variable, optional, could be empty
+NOTE: There are 3 controlled terminology data_labels required by tranSMART Summary Statistics functionality
+1.	Age or AGE or Age (AGE)
+2.	Sex or SEX or Sex (SEX)
+3.	Race or RACE or Race (RACE)
+If different terminology used or these labels are included into category_cd instead of data_label column, they will not be used in Summary Statistics automaticaly after Subsets for analysis were selected.
 * column 5: data_label_source - in conjunction with special value (`\`) in data_label may be used to form dynamic variable name
 * column 6: baseline (special column used for Timestamp data load)
 * column 7: variable_type - type of variable (Numerical, Text, Date, Categorical, Timepoint, Timestamp) (see "Summary Statistic" and Serial data loading section bellow)
