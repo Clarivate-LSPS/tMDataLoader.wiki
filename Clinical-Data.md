@@ -28,7 +28,7 @@ The mapping file should contain 5 required columns (filename, category_cd, col_n
 * column 1: filename - references to data file
 * column 2: category_cd - multi-level variable category, separated by '+' symbol
 * column 3: col_nbr - column number in the data file that contains values for the variable being loaded
-* column 4: data_label - name of the variable
+* column 4: data_label - name of the variable, optional, could be empty
 * column 5: data_label_source - in conjunction with special value (`\`) in data_label may be used to form dynamic variable name
 * column 6: baseline (special column used for Timestamp data load)
 * column 7: variable_type - type of variable (Numerical, Text, Date, Categorical, Timepoint, Timestamp) (see "Summary Statistic" and Serial data loading section bellow)
