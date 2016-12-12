@@ -7,7 +7,7 @@ Before uploading, the studies need to be placed in the corresponding directory o
 
 The first level of the directory defines the top category in the Dataset Explorer tree. The last level (before Clinical/Expression folders) defines the study name that will be used in the tree. All folders in between define intermediate folders in the Dataset Explorer tree.
 
-To load Clinical Data you should have following folders and files in your study directory:
+To load Clinical Data you should have the following folders and files in your study directory:
 ```
 <STUDY_NAME>_<STUDY_ID>
 ...
