@@ -36,7 +36,7 @@ NOTE: There are 3 controlled terminology data_labels required by tranSMART Summa
 2. Sex or SEX or Sex (SEX)
 3. Race or RACE or Race (RACE)
 
-If different terminology used or these labels are included into category_cd instead of data_label column, they will not be used in Summary Statistics automaticaly after Subsets for analysis were selected.
+If different terminology used or these labels are included into category_cd instead of data_label column, Summary Statistics for age, race and sex of the selected subsets will not be generated automaticaly.
 * column 5: data_label_source - in conjunction with special value (`\`) in data_label may be used to form dynamic variable name
 * column 6: baseline (special column used for Timestamp data load)
 * column 7: variable_type - type of variable (Numerical, Text, Date, Categorical, Timepoint, Timestamp) (see "Summary Statistic" and Serial data loading section bellow)
