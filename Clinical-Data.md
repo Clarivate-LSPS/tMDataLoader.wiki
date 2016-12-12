@@ -23,7 +23,7 @@ To load Clinical Data you should have the following folders and files in your st
 
 ### Columns
 
-The mapping file should contain 5 required columns (filename, category_cd, col_nbr, data_label, data_label_source) and may contain two optional columns for data validation purposes (variable_type and validation_rules).
+The mapping file should contain 5 required columns (filename, category_cd, col_nbr, data_label, data_label_source) and may contain special optional "baseline" column for "Timestamp" data loading and variable_type column for Timepoint and Timestamp data loading. variable_type and additional validation_rules columns are also used for data validation.
 
 * column 1: filename - references to data file
 * column 2: category_cd - multi-level variable category, separated by '+' symbol
@@ -37,11 +37,11 @@ The mapping file should contain 5 required columns (filename, category_cd, col_n
 ### `data_label` in details
 
 Usually it contains just a name of variable, but it also can hold some special values:
-* STUDY_ID - the marker for column with study identifier, you should use same study for all clinical data files
+* STUDY_ID - the marker for column with study identifier, you should use same study ID for all clinical data files. If the STUDY_ID is missing from the mapping file, the data from the affected data file is not loaded and no error is generated.
 * SUBJ_ID - the marker for column with subject identifier
 * VISIT_NAME - the marker for column with visit name. Optional. If not specified, then visit name is ignored. If VISIT_NAME is used, all SUBJ_ID must have a value in this column (e.g. Screening, Visit 1, Follow Up, etc.)
 * OMIT - may occurs multiple times, used to mark a column as omitted (data is not loaded from this column)
-NOTE: You can also omit columns from loading by not including them in the data file. tMDataLoader allows to skip columns, list in any order and load data from the same column multiple times using different category_cd. If data from the same data  column is loaded more then once, tMDataLoader will give a warning "... column X is already mapped...".
+NOTE: You can also omit columns from loading by not including them in the mapping file. tMDataLoader allows to skip columns, list column in any order and load data from the same column multiple times using different category_cd. If data from the same data  column is loaded more then once, tMDataLoader will give a warning "... column X is already mapped...".
 
 ### `category_cd` in details
 
