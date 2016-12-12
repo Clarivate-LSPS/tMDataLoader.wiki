@@ -29,6 +29,7 @@ The mapping file should contain 5 required columns (filename, category_cd, col_n
 * column 2: category_cd - multi-level variable category, separated by '+' symbol
 * column 3: col_nbr - column number in the data file that contains values for the variable being loaded
 * column 4: data_label - name of the variable, optional, could be empty
+
 NOTE: There are 3 controlled terminology data_labels required by tranSMART Summary Statistics functionality
 1.	Age or AGE or Age (AGE)
 2.	Sex or SEX or Sex (SEX)
@@ -46,6 +47,7 @@ Usually it contains just a name of variable, but it also can hold some special v
 * SUBJ_ID - the marker for column with subject identifier
 * VISIT_NAME - the marker for column with visit name. Optional. If not specified, then visit name is ignored. If VISIT_NAME is used, all SUBJ_ID must have a value in this column (e.g. Screening, Visit 1, Follow Up, etc.)
 * OMIT - may occurs multiple times, used to mark a column as omitted (data is not loaded from this column)
+
 NOTE: You can also omit columns from loading by not including them in the mapping file. tMDataLoader allows to skip columns, list column in any order and load data from the same column multiple times using different category_cd. If data from the same data  column is loaded more then once, tMDataLoader will give a warning "... column X is already mapped...".
 
 ### `category_cd` in details
