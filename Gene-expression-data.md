@@ -35,7 +35,7 @@ The mapping file should contain 9 columns (study_id, site_id, subject_id, sample
 
 Usually category_cd converts to path as is. So, if you have `category_cd`=Expression Data+GPL100+Blood you should expect following path in tree under study root: /<Study Path>/Expression Data/GPL100/Blood/. But you can use special keywords as tokens which will be automatically replaced with corresponding values.
 
-* PLATFORM - this token is replaced with 'Platform Title' from the Platform File for the Platform ID indicated in the 'Platform' column
+* PLATFORM - this token is replaced with `Platform Title` from the Platform File for the Platform ID indicated in the `Platform` column
 * TISSUETYPE - value from `tissuetype` column
 * ATTR1 - value from `attr1` column
 * ATTR2 - value from `attr2` column
