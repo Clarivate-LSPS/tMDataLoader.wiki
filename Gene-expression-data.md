@@ -67,7 +67,7 @@ GEO platform files for gene array data can be downloaded and used directly in th
 
 
 
-Markdown | Less | Pretty| Pretty
+ID | GENE_SYMBOL | ENTREZ_GENE_ID| GENE_TITLE
 --- | --- | ---| ---
 1 | 2 | 3
 |ID|GENE_SYMBOL|ENTREZ_GENE_ID|GENE TITLE                                    
