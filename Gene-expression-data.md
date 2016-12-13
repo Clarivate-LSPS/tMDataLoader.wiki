@@ -75,3 +75,5 @@ ID | GENE SYMBOL | ENTREZ_GENE_ID| GENE TITLE
 |121_at	                |PAX8   	|7849	        |paired box 8                                
 |1255_g_at	        |GUCA1A 	|2978	        |guanylate cyclase activator 1A (retina)       
 
+
+* NOTE: ID and ENTREZ_GENE_ID is mandatory. Other columns are optional.
