@@ -67,13 +67,10 @@ GEO platform files for gene array data can be downloaded and used directly in th
 
 
 
-| ID      | GENE_SYMBOL           | ENTREZ_GENE_ID |GENE TITLE   |
-|: -------------: |:-------------:| :-----:|:-----:|
-|1007_s_at      | DDR1 | 780| discoidin domain receptor tyrosine kinase 1  |
-|1053_at      | RFC2      |   5982 |  replication factor C (activator 1) 2, 40kDa|
-|117_at | HSPA6    |    3310 |    heat shock 70kDa protein 6 (HSP70B') |
-
-
+Markdown | Less | Pretty
+--- | --- | ---
+*Still* | `renders` | **nicely**
+1 | 2 | 3
     |ID|GENE_SYMBOL|ENTREZ_GENE_I|GENE TITLE                                    
     |:---:|:---:|:----------:|:---------------:
     |1007_s_at	        |DDR1	|780	        |discoidin domain receptor tyrosine kinase 1  
