@@ -25,7 +25,7 @@ The mapping file should contain 9 columns (study_id, site_id, subject_id, sample
 * site_id - samples's site. Optional
 * subject_id - subject identifier
 * sample_cd - sample code, should match record from data file
-* platform - gene platform name
+* platform - gene platform ID. It should be UPPERCASE, it can't start with "GSE".
 * tissuetype - tissue type (i.e. Blood)
 * attr1 - custom attribute 1. Optional
 * attr2 - custom attribute 2. Optional
@@ -46,7 +46,7 @@ The file contains gene expression data. Values meaning defined by last letter in
 
 ### Columns
 
-The first column contains the platform identifier. All other columns contains values for corresponding samples (defined in header).
+The first column contains Probes. All other columns contains values for corresponding samples (defined in header).
 
 ### Data Types
 
@@ -55,3 +55,17 @@ The last symbol in data file name (before extension) is one of following letters
 `L` - log2 data. Values is a log2 data, raw values can be restored and z-score calculated.
 `T` and `Z` - z-score data. Has same meaning, value will be written to z-score without modifications if it in range of (-2.5; 2.5). It will be truncated to this range otherwise.
 
+### Platform File
+GEO platform files for gene array data can be downloaded and used directly in the format provided. A custom platform file can also be created. The platform file should start with three metadata strings containing platform ID, name and species. The metadata lines should be at the beginning of the file and before the table header and start with ‘#’ symbol. Example
+
+
+#PLATFORM_ID: GEX_TST
+#PLATFORM_TITLE: Test GEX Platform
+#SPECIES: Homo Sapiens
+
+ID	GENE SYMBOL	ENTREZ_GENE_ID	GENE TITLE
+1007_s_at	DDR1	780	discoidin domain receptor tyrosine kinase 1
+1053_at	RFC2	5982	replication factor C (activator 1) 2, 40kDa
+117_at	HSPA6	3310	heat shock 70kDa protein 6 (HSP70B')
+121_at	PAX8	7849	paired box 8
+1255_g_at	GUCA1A	2978	guanylate cyclase activator 1A (retina)
