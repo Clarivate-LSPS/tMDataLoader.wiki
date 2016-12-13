@@ -63,15 +63,15 @@ GEO platform files for gene array data can be downloaded and used directly in th
 * `PLATFORM_TITLE`: Test GEX Platform
 * `SPECIES`: Homo Sapiens
 
-    ID           GENE SYMBOL  ENTREZ_GENE_ID	GENE TITLE  
+    |ID           |GENE_SYMBOL  |ENTREZ_GENE_ID	|GENE TITLE  
+    |_____________|:____________|:_____________:|__________:|
+    |1007_s_at	        |DDR1	|780	        |discoidin domain receptor tyrosine kinase 1  |
 
-    1007_s_at	        DDR1	780	        discoidin domain receptor tyrosine kinase 1  
+    |1053_at	        |RFC2	|5982	        |replication factor C (activator 1) 2, 40kDa  |
 
-    1053_at	        RFC2	5982	        replication factor C (activator 1) 2, 40kDa  
+    |117_at	        |HSPA6	|3310	        |heat shock 70kDa protein 6 (HSP70B')         |
 
-    117_at	        HSPA6	3310	        heat shock 70kDa protein 6 (HSP70B')  
+    |121_at	        |PAX8	|7849	        |paired box 8                                 | 
 
-    121_at	        PAX8	7849	        paired box 8  
-
-    1255_g_at	        GUCA1A	2978	        guanylate cyclase activator 1A (retina)  
+    |1255_g_at	        |GUCA1A	|2978	        |guanylate cyclase activator 1A (retina)      | 
 
