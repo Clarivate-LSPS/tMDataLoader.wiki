@@ -55,7 +55,8 @@ The last symbol in data file name (before extension) is one of following letters
 `L` - log2 data. Values is a log2 data, raw values can be restored and z-score calculated.
 `T` and `Z` - z-score data. Has same meaning, value will be written to z-score without modifications if it in range of (-2.5; 2.5). It will be truncated to this range otherwise.
 
-### Platform File
+## Platform File
+## Platform file ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader/blob/master/fixtures/Test%20Studies/Test%20Study_GSE0/ExpressionDataToUpload/Test%20Study_GSE0_Gene_Expression_Data_R.txt))
 GEO platform files for gene array data can be downloaded and used directly in the format provided. A custom platform file can also be created. The platform file should start with three metadata strings containing platform ID, name and species. The metadata lines should be at the beginning of the file and before the table header and start with ‘#’ symbol. Example
 
 
