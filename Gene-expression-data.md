@@ -59,9 +59,9 @@ The last symbol in data file name (before extension) is one of following letters
 GEO platform files for gene array data can be downloaded and used directly in the format provided. A custom platform file can also be created. The platform file should start with three metadata strings containing platform ID, name and species. The metadata lines should be at the beginning of the file and before the table header and start with ‘#’ symbol. Example
 
 
-* `PLATFORM_ID`: GEX_TST
-* `PLATFORM_TITLE`: Test GEX Platform
-* `SPECIES`: Homo Sapiens
+\#`PLATFORM_ID`: GEX_TST
+\#`PLATFORM_TITLE`: Test GEX Platform
+\#`SPECIES`: Homo Sapiens
 
     |ID           |GENE_SYMBOL  |ENTREZ_GENE_ID	|GENE TITLE  
     |-------------|:------------|:-------------:|--------------------------------------------:|
