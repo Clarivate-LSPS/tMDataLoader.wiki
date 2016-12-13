@@ -66,13 +66,8 @@ GEO platform files for gene array data can be downloaded and used directly in th
 \#SPECIES: Homo Sapiens  
 
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
 
-| Tables        | Are           | Cool  |Cool  |
+| ID      | GENE_SYMBOL           | ENTREZ_GENE_ID |GENE TITLE   |
 | ------------- |:-------------:| -----:|-----:|
 | col 3 is      | right-aligned | $1600 | $1600 |
 | col 2 is      | centered      |   $12 |   $12 |
