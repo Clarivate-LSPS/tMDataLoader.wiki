@@ -72,6 +72,13 @@ GEO platform files for gene array data can be downloaded and used directly in th
 | col 2 is      | centered      |   $12 |
 | zebra stripes | are neat      |    $1 |
 
+| Tables        | Are           | Cool  |Cool  |
+| ------------- |:-------------:| -----:|-----:|
+| col 3 is      | right-aligned | $1600 | $1600 |
+| col 2 is      | centered      |   $12 |   $12 |
+| zebra stripes | are neat      |    $1 |    $1 |
+
+
     |ID|GENE_SYMBOL|ENTREZ_GENE_I|GENE TITLE                                    
     |:---:|:---:|:----------:|:---------------:
     |1007_s_at	        |DDR1	|780	        |discoidin domain receptor tyrosine kinase 1  
