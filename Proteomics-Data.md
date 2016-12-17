@@ -30,3 +30,6 @@ peptide | majority_protein_id | organism| gpl_id
 |AVLTIDEK	        |P01009  	|Homo Sapiens	|MSPROT 
 |LSITGTYDLK	        |P01009  	|Homo Sapiens		|MSPROT
 |LALGDDSPALK            |P17174  	|Homo Sapiens       	|MSPROT
+
+
+If you wonder why Proteomics Platform file does not have the same format as Platform file for Expression data - beats me.
