@@ -21,9 +21,9 @@ Peptide does not necessarily has to be a peptide sequence. It can be any other r
 
 ## Mass Spec Proteomics Platform
 
-\#PLATFORM_ID: MSPROT
-\#PLATFORM_TITLE: QTRAP_5500
-\#SPECIES: Homo Sapiens
+\#PLATFORM_ID: MSPROT     
+\#PLATFORM_TITLE: QTRAP_5500     
+\#SPECIES: Homo Sapiens     
 
 peptide | majority_protein_id | organism| gpl_id
 ---| ----------- | --------------| ----------                                  
