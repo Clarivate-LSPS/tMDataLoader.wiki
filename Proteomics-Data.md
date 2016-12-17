@@ -24,8 +24,8 @@ Peptide does not necessarily has to be a peptide sequence. It can be any other r
 ### Data Types (same as for Expression data)
 
 The last symbol in data file name (before extension, e.g. Test Study_GSE37425_PROTEIN_Data_R.txt) is one of following letters:     
-*`R` - raw data. Values is a raw data, which should be transformed to calculate log2 value and z-score.
-*`L` - log2 data. Values is a log2 data, raw values can be restored and z-score calculated.
+*`R` - raw data. Values is a raw data, which should be transformed to calculate log2 value and z-score.     
+*`L` - log2 data. Values is a log2 data, raw values can be restored and z-score calculated.     
 *`T` and `Z` - z-score data. Has same meaning, value will be written to z-score without modifications if it in range of (-2.5; 2.5). It will be truncated to this range otherwise.
 
 ## Mass Spec Proteomics Platform
