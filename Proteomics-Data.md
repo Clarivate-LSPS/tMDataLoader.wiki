@@ -32,4 +32,4 @@ peptide | majority_protein_id | organism| gpl_id
 |LALGDDSPALK            |P17174  	|Homo Sapiens       	|MSPROT
 
 
-If you wonder why Proteomics Platform file does not have the same format as Platform file for Expression data - beats me.
+If you wonder why Proteomics Platform file does not have the same format as Platform file for Expression data, why include gpl_id (platform id) as additional column even though it is already specified in the first comment line - beats me.
