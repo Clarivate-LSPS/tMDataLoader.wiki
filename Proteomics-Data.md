@@ -9,7 +9,7 @@ Platform concept is adopted from the Gene Expression Omnibus (GEO) data structur
 
 Protein Dictionary includes UniProt ID, Protein Name and Gene Symbol. This allows to search for a specific protein in the HDD pop up in Advanced workflow by simply starting to type gene symbol and then selecting corresponding protein name.
 
-## Data file format
+## Mass Spec Proteomics Data file format
 
 Peptide | Majority protein IDs | Sample1| Sample2
 ---| ----------- | --------------| ----------                                  
@@ -17,4 +17,16 @@ Peptide | Majority protein IDs | Sample1| Sample2
 |LSITGTYDLK	        |P01009  	|11.2		|7.33
 |LALGDDSPALK            |P17174  	|6.09        	|8.98
 
-Peptide does not necessarily has to be a peptide sequence. It can be any other reagent/probe ID used for quantitative protein detection. Majority protein IDs are UniProt IDs. This column is redundant. The whole point of the Platform file is to map Peptides from the data file to the UniProt IDs. But this is data file format specified by the original tranSMART HDD proteomics format developers and tMDataLoader expects this column to be present.
+Peptide does not necessarily has to be a peptide sequence. It can be any other reagent/probe ID used for quantitative protein detection. Majority protein IDs are UniProt IDs. This column is redundant. The whole point of the Platform file (below) is to map Peptides/Probes from the data file to the UniProt IDs. But this is the format that was specified by the original tranSMART HDD proteomics format developers and tMDataLoader expects this column to be present.
+
+## Mass Spec Proteomics Platform
+
+\#PLATFORM_ID: MSPROT
+\#PLATFORM_TITLE: QTRAP_5500
+\#SPECIES: Homo Sapiens
+
+peptide | majority_protein_id | organism| gpl_id
+---| ----------- | --------------| ----------                                  
+|AVLTIDEK	        |P01009  	|Homo Sapiens	|MSPROT 
+|LSITGTYDLK	        |P01009  	|Homo Sapiens		|MSPROT
+|LALGDDSPALK            |P17174  	|Homo Sapiens       	|MSPROT
