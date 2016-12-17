@@ -20,6 +20,13 @@ Peptide | Majority protein IDs | Sample1| Sample2
 
 Peptide does not necessarily has to be a peptide sequence. It can be any other reagent/probe ID used for quantitative protein detection. Majority protein IDs are UniProt IDs. This column is redundant. The whole point of the Platform file (below) is to map Peptides/Probes from the data file to the UniProt IDs. But this is the format that was specified by the original tranSMART HDD proteomics format developers and tMDataLoader expects this column to be present.
 
+### Data Types (same as for Expression data)
+
+The last symbol in data file name (before extension, e.g. Test Study_GSE37425_PROTEIN_Data_R.txt) is one of following letters: 
+`R` - raw data. Values is a raw data, which should be transformed to calculate log2 value and z-score.
+`L` - log2 data. Values is a log2 data, raw values can be restored and z-score calculated.
+`T` and `Z` - z-score data. Has same meaning, value will be written to z-score without modifications if it in range of (-2.5; 2.5). It will be truncated to this range otherwise.
+
 ## Mass Spec Proteomics Platform
 
 \#PLATFORM_ID: MSPROT     
@@ -34,3 +41,33 @@ peptide | majority_protein_id | organism| gpl_id
 
 
 If you wonder why Proteomics Platform file does not have the same format as Platform file for Expression data, why include gpl_id (platform id) as additional column even though it is already specified in the first comment line - beats me.
+
+## Mass Spec Proteomics Mapping file
+
+The file contains mapping between samples and corresponding subjects. It also contains additional information about samples - such as tissue type and optional attributes. Finally, it has category_cd which is used to determine path to sample related data.
+
+### Columns
+
+The mapping file should contain 10 columns (TRIAL_NAME, SITE_ID, SUBJECT_ID, SAMPLE_CD, PLATFORM, TISSUE_TYPE, ATTRIBUTE_1, ATTRIBUTE_2, CATEGORY_CD, SOURCE_CD).
+
+* TRIAL_NAME - study identifier (should be same for all samples)
+* SITE_ID - samples's site. Optional
+* SUBJECT_ID - subject identifier
+* SAMPLE_CD - sample code, should match record from data file
+* PLATFORM - gene platform ID. It should be UPPERCASE
+* TISSUE_TYPE - tissue type (i.e. Blood)
+* ATTRIBUTE_1 - custom attribute 1. Optional
+* ATTRIBUTE_2 - custom attribute 2. Optional
+* CATEGORY_CD - multi-level category, separated by '+' symbol, used to build path in tree
+* SOURCE_CD  - STD
+
+### `category_cd` placeholders
+
+Usually category_cd converts to path as is. So, if you have `category_cd`=Protein Data+QTRAP_5500+Blood you should expect following path in tree under study root: /<Study Path>/Protein Data/QTRAP_5500/Blood/. But you can use special keywords as tokens which will be automatically replaced with corresponding values.
+
+* PLATFORM - this token is replaced with `Platform Title` from the Platform File for the Platform ID indicated in the `Platform` column
+* TISSUETYPE - value from `tissuetype` column
+* ATTR1 - value from `ATTRIBUTE_1` column
+* ATTR2 - value from `ATTRIBUTE_2` column
+
+
