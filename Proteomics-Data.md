@@ -16,3 +16,5 @@ Peptide | Majority protein IDs | Sample1| Sample2
 |AVLTIDEK	        |P01009  	|22.8861	|8.92968  
 |LSITGTYDLK	        |P01009  	|11.2		|7.33
 |LALGDDSPALK            |P17174  	|6.09        	|8.98
+
+Peptide does not necessarily has to be a peptide sequence. It can be any other reagent/probe ID used for quantitative protein detection. Majority protein IDs are UniProt IDs. This column is redundant. The whole point of the Platform file is to map Peptides from the data file to the UniProt IDs. But this is data file format specified by the original tranSMART HDD proteomics format developers and tMDataLoader expects this column to be present.
