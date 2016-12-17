@@ -77,4 +77,4 @@ ID | GENE SYMBOL | ENTREZ_GENE_ID| GENE TITLE
 |1255_g_at	        |GUCA1A 	|2978	        |guanylate cyclase activator 1A (retina)       
 
 
-* NOTE: ID and ENTREZ_GENE_ID are mandatory. Other columns are optional.
+* NOTE: ID and ENTREZ_GENE_ID are mandatory. Other columns are optional. GENE SYMBOL is loaded but then updated from the Dictionary using ENTREZ_GENE_ID. If GENE SYMBOL does not match ENTREZ_GENE_ID, it is replaced with the correct one.
