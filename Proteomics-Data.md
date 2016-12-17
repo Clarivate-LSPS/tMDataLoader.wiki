@@ -9,6 +9,7 @@ Platform concept is adopted from the Gene Expression Omnibus (GEO) data structur
 
 Protein Dictionary includes UniProt ID, Protein Name and Gene Symbol. This allows to search for a specific protein in the HDD pop up in Advanced workflow by simply starting to type gene symbol and then selecting corresponding protein name.
 
+## Mass Spec Proteomics Data ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader/blob/master/fixtures/Test%20Studies/Test%20Study_GSE0/ProteinDataToUpload))
 ## Mass Spec Proteomics Data file format
 
 Peptide | Majority protein IDs | Sample1| Sample2
