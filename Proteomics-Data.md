@@ -4,7 +4,7 @@ There are two formats for loading protein quantification data as High Dimensiona
 Mass Spec format Proteomics data files for loading include Platform file, Data file and Data mapping file. ETL uploads Mass Spec Proteomics data from <Study name>\<ProteinDataToUpload> directory. 
 
 #### About "Platform"
-Here I have to digress and explain what is “Platform” file for HDD data in tranSMART speak to avoid any confusion that this term can create in the context of the proteomics or other high-throughput data for any sane experimental scientist. 
+Here I have to digress and explain what is “Platform” file for HDD data in tranSMART speak to avert any confusion that this term can create in the context of the proteomics or other high-throughput data for any sane experimental scientist. 
 
 Platform concept is adopted from the Gene Expression Omnibus (GEO) data structure for microarray, next-generation sequencing, and other forms of high-throughput functional genomics data repository. According to GEO “A Platform record is composed of a summary description of the array or sequencer and, for array-based Platforms, a data table defining the array template.” For tranSMART HDD data, Platform is simply a file that matches detecting moiety (probe, antibody, peptide, ligand, etc) to a standard ID of the biological entity being quantified. When a Platform file is loaded, it links the data to the data specific Dictionary that should be already loaded when tranSMART is installed. 
 
