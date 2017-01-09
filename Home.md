@@ -7,6 +7,6 @@ First tranSMART public release supported Clinical and Gene Expression data. Gene
 
 For the HDD Subject-Sample mapping file it is recommended that the input file columns are mapped to the following table columns (this is done so that the javascript for the advanced workflows selects the correct data for the dropdowns)
 
-*tissue_type	=>	sample_type      
-*attribute_1	=>	tissue_type      
-*atrribute_2	=>	timepoint
+* tissue_type	=>	sample_type      
+* attribute_1	=>	tissue_type      
+* atrribute_2	=>	timepoint
