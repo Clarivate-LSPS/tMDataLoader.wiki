@@ -12,7 +12,7 @@ For the HDD Subject-Sample mapping file it is recommended that the input file co
 * atrribute_2	=>	timepoint     
 
 
-
+________
 * study_id character varying(25)
 * site_id character varying(50)
 * subject_id character varying(100)
