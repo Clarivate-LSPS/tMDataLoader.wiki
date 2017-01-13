@@ -9,7 +9,9 @@ For the HDD Subject-Sample mapping file it is recommended that the input file co
 
 * tissue_type	=>	sample_type      
 * attribute_1	=>	tissue_type      
-* atrribute_2	=>	timepoint
+* atrribute_2	=>	timepoint     
+
+
 
 * study_id character varying(25)
 * site_id character varying(50)
