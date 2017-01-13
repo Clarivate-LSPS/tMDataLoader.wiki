@@ -20,5 +20,5 @@ ________
 * data_label character varying(500)
 * data_value character varying(500)
 * category_cd character varying(250)
-* category_path character varying(1000),
+* category_path character varying(1000)
 
