@@ -14,7 +14,7 @@ For the HDD Subject-Sample mapping file it is recommended that the input file co
 
 ### Number of characters as <https://github.com/transmart/transmart-data/tree/master/ddl>
 ________
-#### For Postgres
+#### For Postgres ([in wrk_clinical_data.sql](https://github.com/transmart/transmart-data/blob/master/ddl/postgres/tm_wz/wrk_clinical_data.sql))     
 * study_id character varying(25)
 * site_id character varying(50)
 * subject_id character varying(100)
@@ -25,7 +25,7 @@ ________
 * category_path character varying(1000)
 
 -------
-#### For Oracle
+#### For Oracle ([in wrk_clinical_data.sql](https://github.com/transmart/transmart-data/blob/master/ddl/oracle/tm_wz/wrk_clinical_data.sql))     
 * STUDY_ID VARCHAR2(25 BYTE)
 * SITE_ID VARCHAR2(50 BYTE) SUBJECT_ID VARCHAR2(100 BYTE)
 * VISIT_NAME VARCHAR2(100 BYTE)
