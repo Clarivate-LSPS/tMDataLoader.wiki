@@ -12,7 +12,7 @@ For the HDD Subject-Sample mapping file it is recommended that the input file co
 * atrribute_2	=>	timepoint     
 
 
-### Number of characters as <https://github.com/transmart/transmart-data/tree/master/ddl>
+### Number of characters
 ________
 #### For Postgres ([in wrk_clinical_data.sql](https://github.com/transmart/transmart-data/blob/master/ddl/postgres/tm_wz/wrk_clinical_data.sql))     
 * study_id character varying(25)
