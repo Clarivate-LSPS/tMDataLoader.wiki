@@ -11,29 +11,3 @@ For the HDD Subject-Sample mapping file it is recommended that the input file co
 * attribute_1	=>	tissue_type      
 * atrribute_2	=>	timepoint     
 
-
-### Number of characters
-________
-#### For Postgres ([in wrk_clinical_data.sql](https://github.com/transmart/transmart-data/blob/master/ddl/postgres/tm_wz/wrk_clinical_data.sql))     
-* study_id character varying(25)
-* site_id character varying(50)
-* subject_id character varying(100)
-* visit_name character varying(100)
-* data_label character varying(500)
-* data_value character varying(500)
-* category_cd character varying(250)
-* category_path character varying(1000)
-
--------
-#### For Oracle ([in wrk_clinical_data.sql](https://github.com/transmart/transmart-data/blob/master/ddl/oracle/tm_wz/wrk_clinical_data.sql))     
-* STUDY_ID VARCHAR2(25 BYTE)
-* SITE_ID VARCHAR2(50 BYTE) SUBJECT_ID VARCHAR2(100 BYTE)
-* VISIT_NAME VARCHAR2(100 BYTE)
-* DATA_LABEL VARCHAR2(500 BYTE)
-* DATA_VALUE VARCHAR2(500 BYTE)
-* CATEGORY_CD VARCHAR2(250 BYTE)
-* ETL_JOB_ID NUMBER(220)
-* ETL_DATE DATE
-* USUBJID VARCHAR2(200 BYTE)
-* CATEGORY_PATH VARCHAR2(1000 BYTE)
-
