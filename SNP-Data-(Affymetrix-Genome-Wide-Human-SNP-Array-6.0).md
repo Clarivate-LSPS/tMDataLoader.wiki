@@ -1,3 +1,0 @@
-"SNP Data" is not single-nucleotide polymorphism data as one might think. tranSMART SNP Data is copy number and loss of heterozygosity data generated using Affymetrix Genome Wide Human SNP Array 6.0. tranSMART no longer has any workflows to analyze these data. But they can be loaded for storage and downloaded. tMDataLoader loads SNP Data from SNPDataToUpload Directory. In addition to SNP table, copy number data is also loaded into Expression data table to allow using this data in Heatmap workflow. Copy number is expected to be in log format.
-
-## SNP Data ([sample](https://github.com/ThomsonReuters-LSPS/tMDataLoader-samples/tree/master/Test%20Studies/Test%20SNP%20Study/SNPDataToUpload))  
