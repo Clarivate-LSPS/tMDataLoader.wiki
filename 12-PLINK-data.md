@@ -47,12 +47,14 @@ You can also run a logistic regression based analysis (which also allows the sel
 If a quantitative variable is used, rather than two cohorts, to drive an analysis using linear regression, the user should specify one cohort of interest rather than two. The numeric variable to regress against should be dragged to the “phenotype” box. A new file (<ID>.pheno.txt) will be created, and used with the PLINK “--pheno” option to drive the linear regression analysis. As is the case with logistic regression, covariates can be specified in a linear regression if desired. 
 #Results:
 The output of an association test will be limited to the set of results below the unadjusted p-value specified and the number of results specified in the options. The table shown in the result pane shows the SNP list sorted by pval, and lists the chromosome, SNPid, unadjusted pval, and a variety of corrected significance tests. The full table can also be obtained by clicking the “Download PLINK results” link at the bottom of the page. This link also gives the “result.assoc” file, wherein the following information can be found:
-     CHR     Chromosome
-     SNP     SNP ID
-     BP      Physical position (base-pair)
-     A1      Minor allele name (based on whole sample)
-     F_A     Frequency of this allele in cases
-     F_U     Frequency of this allele in controls
-     A2      Major allele name
-     P       Exact p-value for this test
-     OR      Estimated odds ratio (for A1)
+
+         CHR     Chromosome
+         SNP     SNP ID
+         BP      Physical position (base-pair)
+         A1      Minor allele name (based on whole sample)
+         F_A     Frequency of this allele in cases
+         F_U     Frequency of this allele in controls
+         A2      Major allele name
+         P       Exact p-value for this test
+         OR      Estimated odds ratio (for A1)
+
